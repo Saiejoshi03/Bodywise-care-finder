@@ -1,76 +1,106 @@
 # Be Bodywise Care Finder
 
-**Submission name:** Be Bodywise Care Finder  
-**Concept:** A concern-led product discovery experience for the Be Bodywise catalogue.
+**A student-built product discovery prototype for Be Bodywise.** The experience helps shoppers move from a care concern to a relevant catalogue product, then browse the wider range.
 
-## Problem
+> Independent concept project. This is not an official Be Bodywise product or service.
 
-Be Bodywise offers products across hair, body, face, sun protection, health and winter care. It can take effort for a shopper to move from a personal concern to a relevant product. In the supplied 18-response survey, 10 respondents identified as Be Bodywise customers; 2 respondents named product recommendations as an improvement area, while pricing was the most common answer (6 responses).
+**Live web app:** Pending Vercel deployment  
+**Source repository:** `bodywise-care-finder`
 
-## Proposed solution
+## The problem
 
-The Care Finder asks a few optional questions and maps the selected concern to a relevant catalogue product. It also keeps the wider store easy to browse with category links, a filterable bestseller shelf and customer review excerpts. Product names, prices, ratings, images and testimonials are linked to the public Be Bodywise catalogue; the shopping links open the official site. The finder is a discovery aid, not a diagnosis.
+Be Bodywise has products across hair, body, face, sun protection, health and winter care. Finding an appropriate place to start can be difficult when someone arrives with a specific concern but sees a broad catalogue.
+
+The supplied survey received 18 responses; 10 respondents identified as Be Bodywise customers. Product recommendations were named as an improvement area by 2 respondents, while pricing was selected by 6. These are early directional signals from a small survey, not representative market research.
+
+## The solution
+
+The Care Finder asks a few optional questions and maps the selected concern and preferences to a relevant product in the public catalogue. The same page also provides category browsing, a filterable bestseller section and customer review excerpts, so shoppers can continue exploring the wider range.
+
+## What’s included
+
+- Rotating product creative featuring official Be Bodywise product imagery.
+- Three-step concern finder with a product match and an explanation of why it was suggested.
+- Category links for Hair, Body Care, Face, Sun Protection, Health & Fitness, and Winter Care.
+- Filterable product cards showing catalogue names, current listed prices and ratings.
+- Short review excerpts attributed to the public Be Bodywise site.
+- Responsive layout for desktop and mobile screens.
 
 ## Run locally
 
-Open `index.html`, or start a local server from this folder:
+No package installation or build step is needed. Open `index.html` directly, or run a local server from the project folder:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open <http://localhost:8000>.
 
-## Publish through GitHub and Vercel
+## Deploy on Vercel
 
-This is a static site: no framework, build step, environment variables or backend are required.
+This is a static HTML, CSS and JavaScript project. Import the GitHub repository into Vercel, select **Other** as the framework preset, use the repository root, and leave the build command blank. Deploy the static files directly. See [Vercel’s static site build guidance](https://vercel.com/docs/builds) and [Git repository deployment guide](https://vercel.com/docs/git).
 
-### 1. Push the project to GitHub
+After deployment, replace **“Pending Vercel deployment”** above with the live `.vercel.app` URL so reviewers can open it from the repository page.
 
-Create a **blank public repository** named `bodywise-care-finder` on GitHub. Leave the “Add a README” option unchecked. In Terminal, run these commands from this project folder (replace the GitHub username):
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure, product categories and review content |
+| `styles.css` | Responsive styling and layout |
+| `app.js` | Carousel, concern questions, recommendation rules, and bestseller filters |
+| `.gitignore` | Excludes local/system files, Vercel output, and supplied research/assignment documents |
+
+## Research, catalogue and attribution
+
+The product names, listed prices, ratings, product images, categories and review excerpts are sourced from the public [Be Bodywise homepage](https://bebodywise.com/), [Shop All catalogue](https://bebodywise.com/shop/all), and category pages for [Hair](https://bebodywise.com/shop/hair), [Body Care](https://bebodywise.com/shop/body-care), [Face](https://bebodywise.com/shop/skin), [Sun Protection](https://bebodywise.com/shop/sun-protection), [Health & Fitness](https://bebodywise.com/shop/nutrition) and [Winter Care](https://bebodywise.com/shop/winter-care). Links in the app send shoppers to the official store.
+
+The supplied customer survey is used only for aggregate observations in this README and on the page. The survey CSV and assignment PDFs are intentionally excluded from GitHub: the CSV contains respondent information and the PDFs are submission materials, not app assets. The `.gitignore` lists those files explicitly.
+
+## Limitations
+
+- This is a front-end prototype. It has no backend, account system, cart integration, live product feed or data collection.
+- Product information and recommendation rules are maintained in `app.js`; prices, ratings, availability and product pages can change on the official store.
+- The finder matches catalogue wording to a visitor’s selections. It is not a medical assessment or diagnosis.
+- The brand mark, product photographs and Google Fonts load from external servers, so they require internet access. Their use here is for this student prototype.
+- Customer review excerpts are testimonials from the official brand site; they are not results from the supplied survey or independent product claims.
+
+## GitHub repository setup
+
+For a clean, reviewable repository, commit the app source and project documentation:
+
+```text
+index.html
+styles.css
+app.js
+README.md
+.gitignore
+```
+
+Keep the supplied customer CSV, assignment PDFs, personal information, credentials and local deployment settings out of the repository. The current `.gitignore` excludes the provided research and assignment files. Avoid adding fabricated badges, tests, analytics or claims of official brand affiliation.
+
+This working copy already has a local `main` branch and an `origin` remote. Before pushing, create the GitHub repository and replace the placeholder remote with its real URL:
 
 ```sh
-cd "/Applications/Saiee"
-git init
-git add index.html app.js styles.css README.md .gitignore
-git commit -m "Create Be Bodywise Care Finder"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/bodywise-care-finder.git
+git remote set-url origin https://github.com/YOUR-USERNAME/bodywise-care-finder.git
+git add README.md .gitignore
+git commit -m "Polish GitHub project documentation"
 git push -u origin main
 ```
 
-The public project URL will be `https://github.com/YOUR-USERNAME/bodywise-care-finder`.
+The completed customer research document is stored separately under `Sub/` and is ignored by Git. Upload it to the Mosaic submission form as requested; do not add it to this public code repository.
 
-### 2. Deploy it on Vercel
+For the GitHub repository **About** panel, use:
 
-1. Sign in to [Vercel](https://vercel.com/) with GitHub and choose **Add New → Project**.
-2. Import `bodywise-care-finder`.
-3. Use the project root (`.`); choose **Other** if a framework preset is requested.
-4. Leave the build command and output directory blank, then choose **Deploy**. Vercel serves `index.html` directly.
-5. Copy the resulting `https://bodywise-care-finder.vercel.app` link (the exact project subdomain may vary) into the assignment submission.
+- **Description:** `Student-built concern-led product discovery prototype for Be Bodywise.`
+- **Topics:** `product-discovery`, `vanilla-javascript`, `customer-research`, `static-site`, `student-project`
+- Add the public Vercel URL under **Website** after deployment.
 
-Later changes can be pushed with `git add`, `git commit`, and `git push`; Vercel will redeploy from the connected GitHub repository.
+## Mosaic submission
 
-## Mosaic submission form
-
-- **Part 1 (required):** Upload the customer research document. The form asks for at least five customers of the same brand, including each person's actual name and phone number, products used and key insights, plus the problem explored, alternatives considered, and the chosen problem with rationale. The supplied survey can inform the research, but it does not include phone numbers or all the requested conversation details; do not fill gaps with invented information. Get each participant's consent before including their name and phone number.
-- **Part 2 app name:** `Be Bodywise Care Finder`
-- **Part 2 web app link (required):** Paste the live Vercel deployment URL after it is deployed, not the localhost preview.
-- **Brief description (optional, within 500 characters):**
-
-  > A concern-led product discovery prototype for Be Bodywise. Visitors select a care concern and a few preferences; the finder maps their choices to a relevant catalogue product. Category browsing, bestsellers and customer reviews make the wider range easier to explore. The concept responds to survey feedback, including requests for better product recommendations. It is not a diagnosis.
-
-- **Demo video:** Optional; no YouTube video is needed.
-- **GitHub repository:** Optional field, but include the repository link if you publish the code there.
-- **Other form requirements:** The form also requests your personal and college details, a CV upload (PDF, DOC or DOCX, maximum 5 MB), and an originality confirmation. Complete confirmations only when accurate.
-
-## Files
-
-- `index.html` — page sections, product categories, review excerpts and page metadata.
-- `styles.css` — responsive layout and visual styling.
-- `app.js` — rotating product creative, concern questions and product matching, and bestseller filters.
-- `Customer Feedback Survey- Mosaic.csv` and the two assignment PDFs — supplied research/brief files; excluded from the deploy commands above.
-
-## Notes
-
-This is a student concept, not an official Be Bodywise service. The page loads the official brand mark, product imagery and Google Fonts from external servers, so those assets require internet access. Prices and product availability can change; confirm them on the official store before presenting.
+- **App name:** Be Bodywise Care Finder
+- **Web app link:** Required; paste the live Vercel URL after deployment. A localhost link is not shareable.
+- **Demo video:** Optional; no YouTube video is required.
+- **GitHub repository link:** Optional in the form; include it if the repository is published.
+- **Part 1 customer research document:** Required separately. The form requests details for at least five same-brand customers, including actual names, phone numbers, products used, key insights, the problem explored, alternatives considered, and the problem chosen with rationale. The supplied survey does not include all of these conversation details. Do not invent missing information, and obtain participants’ consent before including their names and phone numbers.
+- The form also requests personal and college details, a CV upload (PDF, DOC or DOCX, up to 5 MB), and an originality confirmation.
